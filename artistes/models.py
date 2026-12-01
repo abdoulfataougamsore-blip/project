@@ -1,29 +1,3 @@
-from django.db import models
-
-class Artiste(models.Model):
-    SEXE_CHOICES = [
-        ('M', 'Masculin'),
-        ('F', 'Féminin'),
-    ]
-
-    nom = models.CharField(max_length=100)
-    prenom = models.CharField(max_length=100)
-    sexe = models.CharField(max_length=1, choices=SEXE_CHOICES)
-    nationalite = models.CharField(max_length=100)
-    date_naissance = models.DateField(null=True, blank=True)
-    biographie = models.TextField(blank=True)
-    photo = models.ImageField(upload_to='artistes/', null=True, blank=True)
-
-    est_realisateur = models.BooleanField(default=False, verbose_name="Réalisateur")
-    est_acteur = models.BooleanField(default=False, verbose_name="Acteur")
-
-    class Meta:
-        ordering = ['nom', 'prenom']
-
-    def __str__(self):
-        return f"{self.prenom} {self.nom}"
-
-
 class PrixArtiste(models.Model):
     TYPES_PRIX_ACTEUR = [
         ('PRIX_INTERPRETATION_M', "Prix d'interprétation masculine"),
@@ -32,7 +6,6 @@ class PrixArtiste(models.Model):
         ('AUTRE', "Autre prix d'acteur"),
     ]
 
-    # Uniquement réservé aux acteurs/actrices
     acteur = models.ForeignKey(
         Artiste,
         on_delete=models.CASCADE,
@@ -46,14 +19,21 @@ class PrixArtiste(models.Model):
         blank=True,
         related_name='prix_acteurs',
     )
+    edition = models.ForeignKey(
+        'films.Edition',
+        on_delete=models.PROTECT,
+        related_name='prix_artistes',
+    )
     type_prix = models.CharField(max_length=50, choices=TYPES_PRIX_ACTEUR)
-    edition = models.CharField(max_length=50, help_text="Ex: FESPACO 2025")
-    annee = models.IntegerField()
 
     class Meta:
         verbose_name = "Prix d'acteur"
         verbose_name_plural = "Prix des acteurs"
-        ordering = ['-annee']
+        ordering = ['-edition__annee_editon']
+
+    @property
+    def annee(self):
+        return self.edition.annee_editon
 
     def clean(self):
         if not self.acteur.est_acteur:
@@ -70,7 +50,7 @@ class PrixArtiste(models.Model):
             )
 
     def __str__(self):
-        return f"{self.get_type_prix_display()} ({self.annee}) - {self.acteur}"
+        return f"{self.get_type_prix_display()} ({self.edition.annee_editon}) - {self.acteur}"
 
 
 class PalmaresArtiste(models.Model):
@@ -85,8 +65,11 @@ class PalmaresArtiste(models.Model):
         related_name='palmares_artistes',
     )
     titre_distinction = models.CharField(max_length=150)
-    edition = models.CharField(max_length=50)
-    annee = models.IntegerField()
+    edition = models.ForeignKey(
+        'films.Edition',
+        on_delete=models.PROTECT,
+        related_name='palmares_artistes',
+    )
     source = models.CharField(max_length=20, choices=SOURCE_CHOICES)
 
     film = models.ForeignKey(
@@ -107,7 +90,11 @@ class PalmaresArtiste(models.Model):
     class Meta:
         verbose_name = "Palmarès de l'artiste"
         verbose_name_plural = "Palmarès des artistes"
-        ordering = ['-annee', 'titre_distinction']
+        ordering = ['-edition__annee_editon', 'titre_distinction']
+
+    @property
+    def annee(self):
+        return self.edition.annee_editon
 
     def __str__(self):
-        return f"{self.artiste} — {self.titre_distinction} ({self.annee})"
+        return f"{self.artiste} — {self.titre_distinction} ({self.edition.annee_editon})"
