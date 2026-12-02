@@ -33,7 +33,7 @@
         {% for item in palmares %}
             <li>
                 <strong>{{ item.titre_distinction }}</strong>
-                — Édition {{ item.edition.annee_editon }}
+                — Édition {{ item.edition.annee_edition }}
                 {% if item.edition.theme %}({{ item.edition.theme }}){% endif %}
                 <br>
                 <em>Source :</em> {{ item.get_source_display }}

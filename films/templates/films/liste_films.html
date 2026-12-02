@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des films</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'liste_actualites' %}">Actualités</a>
+    </nav>
+
+    <h1>Liste des films</h1>
+    <form method="get">
+        <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Rechercher un film">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% for film in films %}
+        <p>
+            <a href="{% url 'detail_film' film.id %}">{{ film.titre }}</a>
+            {{ film.annee_production }} — {{ film.duree }} min
+            {% if user.is_authenticated %}
+                <a href="{% url 'modifier_film' film.id %}">Modifier</a>
+                <a href="{% url 'supprimer_film' film.id %}">Supprimer</a>
+            {% endif %}
+        </p>
+    {% empty %}
+        <p>Aucun film trouvé.</p>
+    {% endfor %}
+
+    {% if user.is_staff %}
+        <a href="{% url 'ajouter_film' %}">Ajouter un film</a>
+    {% endif %}
+</body>
+</html>

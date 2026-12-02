@@ -27,7 +27,7 @@ def dashboard(request):
     )
 
     # --- Édition active / sélectionnée (à activer avec films.Edition) ---
-    # editions = Edition.objects.order_by('-annee_editon')
+    # editions = Edition.objects.order_by('-annee_edition')
     # edition_id = request.GET.get('edition')
     # if edition_id:
     #     edition_active = editions.filter(pk=edition_id).first() or editions.first()

@@ -1,0 +1,40 @@
+<h1>{{ film.titre }} </h1>
+<p>{{ film.annee_production }} </p>
+<p>{{ film.duree }} </p>
+<p>{{ film.synopsis }} </p>
+<p>{{ film.langue }} </p>
+<p>{{ film.pays }} </p>
+{% if film.categorie %}
+<p>Catégorie : {{ film.categorie }}</p>
+{% endif %}
+<a href="{% url 'liste_films' %}">Retour a la liste</a>
+{% if user.is_authenticated %}
+<a href="{% url 'supprimer_film' film.id %}">Supprimer</a>
+{% endif %}
+<h2 class="mt-4">Prix  recus</h2>
+<table>
+<thead>
+    <tr>
+        <th>Prix</th>
+        <th>Catégorie</th>
+        <th>Rang</th>
+        <th>Édition</th>
+        <th>Date d'attribution</th>
+    </tr>
+</thead>
+<tbody>
+    {% for pa in film.palmaresfilm_set.all %}
+    <tr>
+        <td>{{ pa.prix.nom_prix }} </td>
+        <td>{{ pa.prix.categorie }}</td>
+        <td>{{ pa.prix.get_rang_display }}</td>
+        <td>{{ pa.edition }} </td>
+        <td>{{ pa.date_attribution }}</td>
+    </tr>
+
+    {% empty %}
+    <tr><td colspan="5">Aucun prix pour ce film.</td></tr>
+    {% endfor %}
+
+</tbody>
+</table>

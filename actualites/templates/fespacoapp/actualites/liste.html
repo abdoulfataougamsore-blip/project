@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualités</title>
+</head>
+<body>
+    <h1>Actualités</h1>
+    <nav>
+        <a href="{% url 'liste_films' %}">Voir les films</a>
+    </nav>
+
+    {% for actualite in actualites %}
+        <article>
+            <h2>{{ actualite.titre }}</h2>
+            {% if actualite.image %}
+                <img src="{{ actualite.image.url }}" alt="{{ actualite.titre }}" width="300">
+            {% endif %}
+            <p>{{ actualite.contenu }}</p>
+            <p><small>Publié le {{ actualite.date_publication|date:"d/m/Y à H:i" }}</small></p>
+        </article>
+    {% empty %}
+        <p>Aucune actualité publiée.</p>
+    {% endfor %}
+
+    {% if actualites.has_other_pages %}
+        <nav>
+            {% if actualites.has_previous %}
+                <a href="?page={{ actualites.previous_page_number }}">Précédent</a>
+            {% endif %}
+            <span>Page {{ actualites.number }} / {{ actualites.paginator.num_pages }}</span>
+            {% if actualites.has_next %}
+                <a href="?page={{ actualites.next_page_number }}">Suivant</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</body>
+</html>

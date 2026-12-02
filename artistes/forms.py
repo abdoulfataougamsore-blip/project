@@ -1,3 +1,24 @@
+from django import forms
+
+from .models import Artiste, PalmaresArtiste, PrixArtiste
+
+
+class ArtisteForm(forms.ModelForm):
+    class Meta:
+        model = Artiste
+        fields = [
+            'nom',
+            'prenom',
+            'sexe',
+            'nationalite',
+            'date_naissance',
+            'photo',
+            'biographie',
+            'est_realisateur',
+            'est_acteur',
+        ]
+
+
 class PrixArtisteForm(forms.ModelForm):
     class Meta:
         model = PrixArtiste

@@ -1,3 +1,32 @@
+from django.core.exceptions import ValidationError
+from django.db import models
+
+
+class Artiste(models.Model):
+    SEXE_CHOICES = [
+        ('M', 'Masculin'),
+        ('F', 'Feminin'),
+    ]
+
+    nom = models.CharField(max_length=100)
+    prenom = models.CharField(max_length=100)
+    sexe = models.CharField(max_length=1, choices=SEXE_CHOICES)
+    nationalite = models.CharField(max_length=100)
+    date_naissance = models.DateField(null=True, blank=True)
+    photo = models.ImageField(upload_to='artistes/photos/', null=True, blank=True)
+    biographie = models.TextField(blank=True)
+    est_realisateur = models.BooleanField(default=False)
+    est_acteur = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['nom', 'prenom']
+        verbose_name = "Artiste"
+        verbose_name_plural = "Artistes"
+
+    def __str__(self):
+        return f"{self.prenom} {self.nom}".strip()
+
+
 class PrixArtiste(models.Model):
     TYPES_PRIX_ACTEUR = [
         ('PRIX_INTERPRETATION_M', "Prix d'interprétation masculine"),
@@ -29,11 +58,11 @@ class PrixArtiste(models.Model):
     class Meta:
         verbose_name = "Prix d'acteur"
         verbose_name_plural = "Prix des acteurs"
-        ordering = ['-edition__annee_editon']
+        ordering = ['-edition__annee_edition']
 
     @property
     def annee(self):
-        return self.edition.annee_editon
+        return self.edition.annee_edition
 
     def clean(self):
         if not self.acteur.est_acteur:
@@ -50,7 +79,7 @@ class PrixArtiste(models.Model):
             )
 
     def __str__(self):
-        return f"{self.get_type_prix_display()} ({self.edition.annee_editon}) - {self.acteur}"
+        return f"{self.get_type_prix_display()} ({self.edition.annee_edition}) - {self.acteur}"
 
 
 class PalmaresArtiste(models.Model):
@@ -90,11 +119,11 @@ class PalmaresArtiste(models.Model):
     class Meta:
         verbose_name = "Palmarès de l'artiste"
         verbose_name_plural = "Palmarès des artistes"
-        ordering = ['-edition__annee_editon', 'titre_distinction']
+        ordering = ['-edition__annee_edition', 'titre_distinction']
 
     @property
     def annee(self):
-        return self.edition.annee_editon
+        return self.edition.annee_edition
 
     def __str__(self):
-        return f"{self.artiste} — {self.titre_distinction} ({self.edition.annee_editon})"
+        return f"{self.artiste} — {self.titre_distinction} ({self.edition.annee_edition})"

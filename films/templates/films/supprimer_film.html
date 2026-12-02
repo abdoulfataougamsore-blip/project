@@ -1,0 +1,8 @@
+<h1> Supprimer un film </h1>
+<p>VOULEZ VOUS VRAIMENT SUPPRIMER {{ film.titre }} ?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button
+        type="submit">Oui,supprimer</button>
+        <a href="{% url 'liste_films' %}">Annuler</a>
+    </form>

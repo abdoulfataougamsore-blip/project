@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projection</title>
+</head>
+<body>
+<h1>{% if object %}Modifier{% else %}Ajouter{% endif %} une projection</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+    <a href="{% url 'projections:liste' %}">Annuler</a>
+</form>
+</body>
+</html>

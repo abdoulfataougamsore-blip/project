@@ -1,0 +1,8 @@
+<h1> Modifier un film </h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button
+        type="submit">Enregistrer les modifications</button>
+        <a href="{% url 'modifier_film' film.id %}">Modifier</a>
+    </form>

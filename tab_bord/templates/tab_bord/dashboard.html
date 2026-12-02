@@ -28,7 +28,7 @@
             <select name="edition" id="edition" onchange="this.form.submit()">
                 {% for ed in editions %}
                     <option value="{{ ed.pk }}" {% if edition_active and ed.pk == edition_active.pk %}selected{% endif %}>
-                        {{ ed.annee_editon }} — {{ ed.theme }}
+                        {{ ed.annee_edition }} — {{ ed.theme }}
                     </option>
                 {% endfor %}
             </select>
@@ -36,7 +36,7 @@
         {% if edition_active %}
             <p>
                 <strong>Thème :</strong> {{ edition_active.theme }} |
-                <strong>Année :</strong> {{ edition_active.annee_editon }} |
+                <strong>Année :</strong> {{ edition_active.annee_edition }} |
                 <strong>Période :</strong> du {{ edition_active.date_debut }} au {{ edition_active.date_fin }}
             </p>
         {% endif %}

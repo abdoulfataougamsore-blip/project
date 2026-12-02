@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Projections</title>
+</head>
+<body>
+<h1>Projections</h1>
+
+<form method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Film, salle ou lieu">
+    <select name="salle">
+        <option value="">Toutes les salles</option>
+        {% for s in salles %}
+            <option value="{{ s.id }}" {% if salle_sel == s.id|stringformat:"s" %}selected{% endif %}>{{ s.nom }}</option>
+        {% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ date_sel }}">
+    <button type="submit">Rechercher</button>
+</form>
+
+{% if user.is_staff %}
+    <p><a href="{% url 'projections:ajouter' %}">+ Ajouter une projection</a></p>
+{% endif %}
+
+{% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Film</th><th>Salle</th><th>Début</th><th>Fin</th><th>Tarif</th><th>Statut</th><th>Actions</th>
+    </tr>
+    {% for p in object_list %}
+    <tr>
+        <td><a href="{% url 'projections:detail' p.pk %}">{{ p.film }}</a></td>
+        <td>{{ p.salle.nom }}</td>
+        <td>{{ p.date_debut|date:"d/m/Y H:i" }}</td>
+        <td>{{ p.date_fin|date:"H:i" }}</td>
+        <td>{{ p.tarif }} FCFA</td>
+        <td>{{ p.statut }}</td>
+        <td>
+            {% if user.is_staff %}
+                <a href="{% url 'projections:modifier' p.pk %}">Modifier</a> |
+                <a href="{% url 'projections:supprimer' p.pk %}">Supprimer</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Aucune projection trouvée.</td></tr>
+    {% endfor %}
+</table>
+
+{% if is_paginated %}
+<p>
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}">Précédent</a>
+    {% endif %}
+    Page {{ page_obj.number }} / {{ paginator.num_pages }}
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}">Suivant</a>
+    {% endif %}
+</p>
+{% endif %}
+</body>
+</html>
