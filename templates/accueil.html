@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil — FESPACO{% endblock %}
+
+{% block section %}Accueil{% endblock %}
+
+{% block content %}
+<div class="accueil-hero">
+    <div class="hero-arriere-plan">
+        <img src="{% static 'images/editionduFESPACO.jpg' %}" alt="Rond-point des cinéastes" class="hero-bg-img">
+        <div class="hero-voile" aria-hidden="true"></div>
+        <div class="texte-sur-image">
+            <p class="mention-edition-verte">— ÉDITION SPÉCIALE · OUAGADOUGOU, BURKINA FASO</p>
+            <h2>Bienvenue au FESPACO</h2>
+            <p class="sous-titre-hero">Festival Panafricain du Cinéma et de la Télévision de Ouagadougou</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

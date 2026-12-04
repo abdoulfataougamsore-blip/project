@@ -3,7 +3,9 @@ from django.db.models import Q
 
 from .forms import MediaForm
 from .models import Media
+from django.contrib.admin.views.decorators import staff_member_required
 
+@staff_member_required
 def ajouter_media(request):
     if request.method == 'POST':
         formulaire = MediaForm(request.POST, request.FILES)
@@ -28,6 +30,8 @@ def galerie(request):
     return render(request, 'galerie/media_list.html', {
         'medias': medias
     })
+
+@staff_member_required
 def modifier_media(request, id):
     media = get_object_or_404(Media, id=id)
 
@@ -49,6 +53,8 @@ def modifier_media(request, id):
         'formulaire': formulaire,
         'titre_page': 'Modifier un média'
     })
+
+@staff_member_required
 def supprimer_media(request, id):
     media = get_object_or_404(Media, id=id)
 

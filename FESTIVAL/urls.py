@@ -2,10 +2,11 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.views.generic import RedirectView
+from django.views.generic import TemplateView
+
 
 urlpatterns = [
-    path('', RedirectView.as_view(pattern_name='liste_actualites'), name='accueil'),
+    path('', TemplateView.as_view(template_name='accueil.html'), name='accueil'),
     path('admin/', admin.site.urls),
     path('films/', include('films.urls')),
     path('galerie/', include('galerie.urls')),
