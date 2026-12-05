@@ -2,7 +2,7 @@ from django.shortcuts import render,redirect,get_object_or_404
 from django.contrib.admin.views.decorators import staff_member_required
 from .models import Film, Edition, PrixFilm, PalmaresFilm
 from .forms import FilmForm
-from django.contrib.auth.decorators import login_required
+
 
 #affichage de formulaire et ajout si les donnees sont valides
 @staff_member_required
@@ -29,7 +29,7 @@ def detail_film(request,id):
     film = get_object_or_404(Film,id=id)
     return render(request,"films/detail_film.html",{"film":film})
 
-@login_required
+@staff_member_required
 def modifier_film(request,id):
     #Recupertion du film existant
     film = get_object_or_404(Film,id=id)
@@ -42,7 +42,7 @@ def modifier_film(request,id):
         form = FilmForm(instance=film)
     return render(request,"films/modifier_film.html",{"form":form, "film":film })
 
-@login_required
+@staff_member_required
 def supprimer_film(request,id):
     film = get_object_or_404(Film,id=id)
     if request.method == "POST":

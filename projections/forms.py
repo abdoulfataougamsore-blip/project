@@ -7,7 +7,7 @@ FORMAT_DATE = '%Y-%m-%dT%H:%M'
 class ProjectionForm(forms.ModelForm):
     class Meta:
         model = Projection
-        fields = ['film', 'salle', 'date_debut', 'date_fin', 'tarif']
+        fields = ['film', 'salle', 'date_debut', 'date_fin', 'spectateurs']
         widgets = {
             'date_debut': forms.DateTimeInput(attrs={'type': 'datetime-local'}, format=FORMAT_DATE),
             'date_fin': forms.DateTimeInput(attrs={'type': 'datetime-local'}, format=FORMAT_DATE),

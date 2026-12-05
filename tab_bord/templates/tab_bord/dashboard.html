@@ -1,37 +1,23 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Tableau de bord Administration — FESPACO</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f9; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .card h3 { margin: 0 0 10px; font-size: 14px; color: #666; }
-        .card .val { font-size: 28px; font-weight: bold; color: #b8860b; }
-        .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
-    </style>
-</head>
-<body>
-    <h1>Tableau de bord d'administration — FESPACO</h1>
-    <p>
-        <a href="{% url 'artistes:liste' %}">Gérer les artistes</a> |
-        <a href="/admin/">Administration Django</a>
-    </p>
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord — FESPACO{% endblock %}
+{% block section %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
 
     {% if editions %}
-    <div class="box">
-        <form method="get">
+    <div class="tb-boite">
+        <form method="get" class="tb-form-edition">
             <label for="edition"><strong>Édition :</strong></label>
             <select name="edition" id="edition" onchange="this.form.submit()">
+                <option value="" {% if not edition_active %}selected{% endif %}>Toutes les éditions</option>
                 {% for ed in editions %}
                     <option value="{{ ed.pk }}" {% if edition_active and ed.pk == edition_active.pk %}selected{% endif %}>
                         {{ ed.annee_edition }} — {{ ed.theme }}
-                    </option>
-                {% endfor %}
-            </select>
+                </option>
+            {% endfor %}
+        </select>
         </form>
         {% if edition_active %}
             <p>
@@ -43,79 +29,89 @@
     </div>
     {% endif %}
 
-    <h2>Statistiques Générales</h2>
-    <div class="grid">
-        <div class="card">
+    <h2>Statistiques générales</h2>
+    <div class="tb-stats">
+        <div class="tb-stat">
             <h3>Films enregistrés</h3>
-            <div class="val">{{ total_films }}</div>
+            <div class="tb-valeur">{{ total_films }}</div>
         </div>
-        <div class="card">
+        <div class="tb-stat">
             <h3>Films projetés</h3>
-            <div class="val">{{ films_projetes }}</div>
+            <div class="tb-valeur">{{ films_projetes }}</div>
         </div>
-        <div class="card">
+        <div class="tb-stat">
             <h3>Séances de projection</h3>
-            <div class="val">{{ total_projections }}</div>
+            <div class="tb-valeur">{{ total_projections }}</div>
         </div>
-        <div class="card">
+        <div class="tb-stat">
             <h3>Fréquentation totale</h3>
-            <div class="val">{{ frequentation_totale }} spectateurs</div>
+            <div class="tb-valeur">{{ frequentation_totale }} spectateurs</div>
         </div>
-        <div class="card">
-            <h3>Total Artistes</h3>
-            <div class="val">{{ total_artistes }}</div>
+        <div class="tb-stat">
+            <h3>Total artistes</h3>
+            <div class="tb-valeur">{{ total_artistes }}</div>
         </div>
-        <div class="card">
+        <div class="tb-stat">
             <h3>Réalisateurs / Acteurs</h3>
-            <div class="val">{{ total_realisateurs }} / {{ total_acteurs }}</div>
+            <div class="tb-valeur">{{ total_realisateurs }} / {{ total_acteurs }}</div>
         </div>
-        <div class="card">
+        <div class="tb-stat">
             <h3>Distinctions au palmarès</h3>
-            <div class="val">{{ total_palmares }}</div>
+            <div class="tb-valeur">{{ total_palmares }}</div>
         </div>
     </div>
 
-    <div class="charts">
-        <div class="box">
+    <div class="tb-graphiques">
+        <div class="tb-boite">
             <h3>Répartition des artistes par sexe</h3>
-            <canvas id="chartSexe"></canvas>
+
         </div>
 
-        <div class="box">
-            <h3>Top 5 des nationalités (Artistes)</h3>
-            <table border="1" cellpadding="8" cellspacing="0" width="100%">
-                <thead>
-                    <tr>
-                        <th>Nationalité</th>
-                        <th>Nombre d'artistes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in top_nationalites %}
-                    <tr>
-                        <td>{{ item.nationalite }}</td>
-                        <td>{{ item.total }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr><td colspan="2">Aucune donnée disponible.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <canvas id="chartSexe"
+                data-hommes="{{ artistes_hommes }}"
+                data-femmes="{{ artistes_femmes }}"></canvas>
+
+        <div class="tb-boite">
+            <h3>Top 5 des nationalités (artistes)</h3>
+            <div class="tableau-conteneur">
+                <table class="tableau">
+                    <thead>
+                        <tr>
+                            <th>Nationalité</th>
+                            <th>Nombre d'artistes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in top_nationalites %}
+                        <tr>
+                            <td>{{ item.nationalite }}</td>
+                            <td>{{ item.total }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="2">Aucune donnée disponible.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <script>
-        const ctx = document.getElementById('chartSexe');
-        new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Hommes', 'Femmes'],
-                datasets: [{
-                    data: [{{ artistes_hommes }}, {{ artistes_femmes }}],
-                    backgroundColor: ['#2c3e50', '#d4af37']
-                }]
-            }
-        });
-    </script>
-</body>
-</html>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    const ctx = document.getElementById('chartSexe');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Hommes', 'Femmes'],
+            datasets: [{
+                data: [{{ artistes_hommes }}, {{ artistes_femmes }}],
+                backgroundColor: ['#111111', '#e30613']
+            }]
+        }
+    });
+</script>
+{% endblock %}

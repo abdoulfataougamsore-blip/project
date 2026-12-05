@@ -29,7 +29,7 @@
                 <li><a href="{% url 'projections:liste' %}" class="{% if '/projections/' in request.path %}actif{% endif %}">Projections</a></li>
                 <li><a href="{% url 'liste_actualites' %}" class="{% if '/actualites/' in request.path %}actif{% endif %}">Actualités</a></li>
                 <li><a href="{% url 'galerie' %}" class="{% if '/galerie/' in request.path %}actif{% endif %}">Galerie</a></li>
-                <li><a href="{% url 'tab_bord:dashboard' %}" class="btn-admin">Tableau de bord</a></li>
+                <li><a href="{% url 'tab_bord:dashboard' %}" class="{% if '/tab_bord/' in request.path %}actif{% endif %}">Tableau de bord</a></li>
             </ul>
         </nav>
     </header>
@@ -78,6 +78,16 @@
             </a>
         </div>
         <p>&copy; FESPACO — Festival Panafricain du Cinéma de Ouagadougou. Tous droits réservés. Application web réalisée par le groupe 11.</p>
+            <div class="acces-admin">
+                {% if user.is_staff %}
+                   <form method="post" action="{% url 'admin:logout' %}" class="form-deconnexion">
+                        {% csrf_token %}
+                        <button type="submit" class="lien-footer">Se déconnecter</button>
+                    </form>
+                {% else %}
+                <a href="{% url 'admin:login' %}?next={% url 'tab_bord:dashboard' %}" class="lien-footer">Administration</a>
+                {% endif %}
+            </div>
     </footer>
 
     {% block extra_js %}{% endblock %}

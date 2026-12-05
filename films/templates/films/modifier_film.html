@@ -1,8 +1,21 @@
-<h1> Modifier un film </h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button
-        type="submit">Enregistrer les modifications</button>
-        <a href="{% url 'modifier_film' film.id %}">Modifier</a>
-    </form>
+{% extends 'base.html' %}
+
+{% block title %}Modifier un film — FESPACO{% endblock %}
+{% block section %}Films{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
+        <h2>Modifier un film</h2>
+
+        <form method="post" class="form-media">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions-form">
+                <button type="submit" class="btn btn-principal">Enregistrer les modifications</button>
+                <a href="{% url 'detail_film' film.id %}" class="btn btn-sombre">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

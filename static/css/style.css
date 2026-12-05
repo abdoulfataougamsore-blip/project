@@ -67,12 +67,12 @@ body.theme-creme {
 }
 
 .liens-menu a {
-    font-family: 'Trebuchet MS', Verdana, sans-serif;;
+    font-family: 'Trebuchet MS', Verdana, sans-serif;
     text-decoration: none;
     color: var(--noir);
     font-weight: 600;
     font-size: 1.5rem;
-    transition: color 0.2s ease;
+
 }
 
 .liens-menu a:hover,
@@ -148,8 +148,10 @@ body.theme-creme {
     transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
 }
 
+
 .liens-menu a:not(.btn-admin):hover {
-    color: #e30613; 
+
+
     text-shadow: 0 3px 10px rgba(227, 6, 19, 0.35);
     transform: translateY(-1px);
 }
@@ -259,6 +261,7 @@ body.theme-creme {
 
 .form-recherche {
     display: flex;                  /* champ et bouton côte à côte */
+    flex-wrap: wrap;                /* les éléments de la recherche passent à la ligne sur petit écran */
     gap: 8px;                       /* espace entre le champ et le bouton */
 }
 
@@ -424,30 +427,268 @@ body.theme-creme {
     margin-top: 8px;                /* espace entre le dernier champ et les boutons */
 }
 
-/* Adaptation mobile / tablette */
-@media (max-width: 768px) {
-    .barre-logos {
-        flex-direction: column;
-        gap: 10px;
-        padding: 14px 16px;
-    }
+/* ===== Éléments communs aux pages films / actualités ===== */
+.lien-retour {
+    display: inline-block;          /* permet d'ajouter une marge sous le lien */
+    margin-bottom: 16px;            /* espace entre le lien de retour et la carte */
+    font-weight: 600;               /* texte en demi-gras */
+    color: var(--noir);             /* couleur du lien */
+    text-decoration: none;          /* retire le soulignement */
+}
 
-    .logo-item {
-        height: 48px; 
-    }
+.lien-retour:hover {
+    color: var(--rouge);            /* le lien devient rouge au survol */
+}
 
-    .titre-central-fespaco {
-        font-size: 1.75rem;
-    }
+.carte-corps h2 a {
+    color: inherit;                 /* le titre-lien garde la couleur du texte de la carte */
+    text-decoration: none;          /* retire le soulignement du titre cliquable */
+}
 
-    .menu-principal {
-        padding: 12px 16px;
-    }
+.carte-corps h2 a:hover {
+    color: var(--rouge);            /* le titre devient rouge au survol */
+}
 
-    .nav-pleine-largeur .liens-menu {
-        justify-content: center;
-        gap: 10px 14px;
-    }
+.pagination {
+    display: flex;                  /* boutons et numéro de page sur une ligne */
+    justify-content: center;        /* centre la pagination dans la page */
+    align-items: center;            /* aligne verticalement boutons et texte */
+    gap: 16px;                      /* espace entre les éléments */
+    margin-top: 24px;               /* espace avec la grille au-dessus */
+}
+
+.tableau-conteneur {
+    overflow-x: auto;               /* permet de faire défiler le tableau sur petit écran au lieu de déborder */
+}
+
+.tableau {
+    width: 100%;                    /* le tableau occupe toute la largeur disponible */
+    border-collapse: collapse;      /* fusionne les bordures des cellules */
+    background-color: var(--blanc); /* fond blanc, comme les cartes */
+    border-radius: 10px;            /* coins arrondis */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); /* légère ombre, cohérente avec les cartes */
+}
+
+.tableau th,
+.tableau td {
+    padding: 10px 14px;             /* espace intérieur de chaque cellule */
+    text-align: left;               /* texte aligné à gauche */
+    border-bottom: 1px solid #e5e5e5; /* fine ligne grise entre les rangées */
+}
+
+.tableau th {
+    background-color: var(--noir);  /* en-tête noir, rappel de la pellicule */
+    color: var(--blanc);            /* texte blanc dans l'en-tête */
+}
+
+/* ===== Pages artistes ===== */
+.form-recherche select {
+    padding: 9px 12px;              /* espace intérieur de la liste déroulante : hauteur et retrait */
+    border: 2px solid var(--noir);  /* contour noir de 2px, identique au champ de recherche */
+    border-radius: 8px;             /* coins arrondis */
+    font-size: 1rem;                /* taille du texte */
+    background-color: var(--blanc); /* fond blanc */
+}
+
+.photo-miniature {
+    width: 56px;                    /* largeur de la vignette dans le tableau */
+    height: 56px;                   /* hauteur identique pour obtenir un carré */
+    object-fit: cover;              /* remplit le carré sans déformer la photo */
+    border-radius: 50%;             /* arrondit complètement : photo ronde */
+}
+
+.photo-detail {
+    width: 150px;                   /* largeur de la photo sur la fiche de l'artiste */
+    height: 150px;                  /* hauteur identique pour obtenir un carré */
+    object-fit: cover;              /* remplit le carré sans déformer la photo */
+    border-radius: 10px;            /* coins arrondis, comme les cartes */
+    margin-bottom: 16px;            /* espace entre la photo et le texte en dessous */
+}
+
+.carte-formulaire + .carte-formulaire {
+    margin-top: 24px;               /* espace entre deux cartes qui se suivent (fiche, puis palmarès) */
+}
+
+/* ===== Projections : messages et champ date ===== */
+.message-succes {
+    padding: 12px 16px;             /* espace intérieur du message */
+    margin-bottom: 16px;            /* espace entre le message et le tableau */
+    background-color: #e8f7ee;      /* fond vert très clair : couleur de réussite */
+    border-left: 6px solid #2ecc71; /* trait vert à gauche, comme la mention verte du hero */
+    border-radius: 8px;             /* coins arrondis */
+    font-weight: 600;               /* texte en demi-gras pour qu'on le remarque */
+}
+
+.form-recherche input[type="date"] {
+    min-width: 0;                   /* annule la largeur minimale de 240px, trop grande pour un champ date */
+}
+
+.carte-formulaire ul {
+    margin: 0 0 16px;               /* retire la marge du haut de la liste, garde 16px dessous */
+    padding-left: 20px;             /* retrait des puces à gauche */
+    line-height: 1.8;               /* espacement des lignes pour une meilleure lisibilité */
+}
+
+/* ===== Tableau de bord ===== */
+.tb-boite {
+    background-color: var(--blanc); /* fond blanc de chaque bloc */
+    padding: 20px;                  /* espace intérieur du bloc */
+    border-radius: 10px;            /* coins arrondis, cohérents avec les autres cartes */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); /* légère ombre pour détacher le bloc du fond */
+    margin-bottom: 20px;            /* espace sous chaque bloc */
+}
+
+.tb-form-edition {
+    display: flex;                  /* étiquette et liste déroulante sur une ligne */
+    align-items: center;            /* alignement vertical */
+    gap: 10px;                      /* espace entre l'étiquette et la liste */
+    margin-bottom: 12px;            /* espace avec le texte en dessous */
+}
+
+.tb-form-edition select {
+    padding: 8px 12px;              /* espace intérieur de la liste déroulante */
+    border: 2px solid var(--noir);  /* contour noir, comme les autres champs */
+    border-radius: 8px;             /* coins arrondis */
+    font-size: 1rem;                /* taille du texte */
+}
+
+.tb-stats {
+    display: grid;                  /* disposition en colonnes */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* autant de colonnes que possible, de 200px minimum : s'adapte tout seul à la largeur de l'écran */
+    gap: 16px;                      /* espace entre les cartes de statistiques */
+    margin-bottom: 30px;            /* espace avant les graphiques */
+}
+
+.tb-stat {
+    background-color: var(--blanc); /* fond blanc de la carte */
+    padding: 20px;                  /* espace intérieur */
+    border-radius: 10px;            /* coins arrondis */
+    border-top: 5px solid var(--jaune); /* trait jaune en haut, rappel de la palette et de la pellicule */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); /* légère ombre */
+}
+
+.tb-stat h3 {
+    margin: 0 0 10px;               /* retire la marge du haut du titre, garde 10px dessous */
+    font-size: 0.9rem;              /* petit titre de la statistique */
+    color: #666;                    /* gris : le chiffre doit attirer le regard avant le titre */
+}
+
+.tb-valeur {
+    font-size: 1.8rem;              /* gros chiffre, c'est l'information principale */
+    font-weight: 800;               /* texte très gras */
+    color: var(--rouge);            /* rouge FESPACO */
+}
+
+.tb-graphiques {
+    display: grid;                  /* graphique et tableau côte à côte */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* deux colonnes sur PC, une seule sur téléphone, sans media query */
+    gap: 20px;                      /* espace entre les deux blocs */
+}
+
+/* ===== Champ d'envoi de fichier ===== */
+.form-media input[type="file"] {
+    width: 100%;                    /* le champ occupe toute la largeur de la carte */
+    padding: 10px;                  /* espace intérieur autour du bouton et du nom du fichier */
+    border: 2px dashed var(--noir); /* contour noir en pointillés : signale une zone de dépôt */
+    border-radius: 8px;             /* coins arrondis, comme les autres champs */
+    background-color: var(--creme); /* fond crème pour le distinguer des champs de texte */
+    font-size: 0.95rem;             /* taille du texte « Aucun fichier choisi » */
+    cursor: pointer;                /* affiche la main au survol */
+}
+
+.form-media input[type="file"]::file-selector-button {
+    margin-right: 12px;             /* espace entre le bouton et le nom du fichier */
+    padding: 8px 16px;              /* taille du bouton : haut/bas puis gauche/droite */
+    border: none;                   /* retire le contour par défaut */
+    border-radius: 8px;             /* coins arrondis, comme les boutons du site */
+    background-color: var(--noir);  /* fond noir, comme le bouton « Rechercher » */
+    color: var(--blanc);            /* texte blanc */
+    font-weight: 600;               /* texte en demi-gras */
+    cursor: pointer;                /* affiche la main au survol */
+    transition: background-color 0.2s ease; /* changement de couleur en douceur */
+}
+
+.form-media input[type="file"]::file-selector-button:hover {
+    background-color: var(--rouge); /* le bouton devient rouge au survol */
+}
+
+.form-media textarea {
+    min-height: 120px;              /* hauteur de départ du champ « Légende », moins haut qu'actuellement */
+    resize: vertical;               /* l'utilisateur peut l'agrandir en hauteur seulement, sans casser la mise en page */
+}
+
+/* ===== Accès administration, discret, dans le pied de page ===== */
+.acces-admin {
+    margin-top: 6px;                /* petit espace sous la ligne de copyright */
+    font-size: 0.8rem;              /* texte plus petit que le reste du footer */
+}
+
+.lien-footer {
+    background: none;               /* retire le fond gris par défaut du bouton de déconnexion */
+    border: none;                   /* retire le contour par défaut du bouton */
+    padding: 0;                     /* retire l'espace intérieur par défaut du bouton */
+    font-family: inherit;           /* reprend la police du site, comme le lien */
+    font-size: inherit;             /* reprend la taille définie par .acces-admin */
+    color: var(--creme);            /* même couleur crème que le texte du footer */
+    opacity: 0.55;                  /* à moitié transparent : le lien reste discret */
+    text-decoration: underline;     /* souligné, pour qu'on devine qu'il est cliquable */
+    cursor: pointer;                /* affiche la main au survol */
+    transition: color 0.2s ease, opacity 0.2s ease; /* changement en douceur au survol */
+}
+
+.lien-footer:hover {
+    color: var(--jaune);            /* devient jaune au survol */
+    opacity: 1;                     /* devient pleinement visible au survol */
+}
+
+.form-deconnexion {
+    display: inline;                /* le formulaire ne prend pas une ligne entière : le bouton reste dans le flux du texte */
+    margin: 0;                      /* retire la marge par défaut du formulaire */
+}
+
+/* ===== Page d'une actualité ===== */
+.carte-article {
+    max-width: 860px;               /* plus large qu'un formulaire (640px) : un article se lit mieux sur une ligne plus longue */
+}
+
+.image-actualite {
+    display: block;                 /* l'image occupe sa propre ligne */
+    width: 100%;                    /* toute la largeur de la carte */
+    max-height: 420px;              /* limite la hauteur pour ne pas écraser le texte */
+    object-fit: cover;              /* remplit la zone sans déformer l'image */
+    border-radius: 10px;            /* coins arrondis, comme les autres images */
+    margin-bottom: 16px;            /* espace entre l'image et le titre */
+}
+
+.texte-article {
+    margin-top: 12px;               /* espace entre la date et le texte */
+    line-height: 1.7;               /* espacement des lignes pour une lecture confortable */
+}
+
+/* ===== Affiches de films ===== */
+.affiche-film {
+    height: 320px;                  /* plus haut que les images de la galerie : une affiche est un format portrait */
+    object-position: top;           /* garde le haut de l'affiche (le titre) quand l'image est rognée */
+}
+
+.affiche-detail {
+    display: block;                 /* l'image occupe sa propre ligne, ce qui permet de la centrer */
+    max-width: 260px;               /* largeur maximale de l'affiche sur la fiche du film */
+    width: 100%;                    /* rétrécit sur petit écran au lieu de déborder */
+    height: auto;                   /* conserve les proportions de l'affiche, sans rognage */
+    margin: 0 0 16px;               /* espace sous l'image avant le texte */
+    border-radius: 10px;            /* coins arrondis, comme les cartes */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* légère ombre pour détacher l'affiche du fond */
+}
+
+/* ===== Correctif : boutons des cartes ===== */
+.carte-corps .actions-media {
+    flex-wrap: wrap;                /* les boutons passent à la ligne au lieu d'être coupés */
+}
+
+.carte-corps .actions-media .btn {
+    padding: 7px 12px;              /* boutons plus compacts : moins d'espace à gauche et à droite */
+    font-size: 0.9rem;              /* texte un peu plus petit pour gagner de la largeur */
 }
 
 .barre-section {
@@ -466,4 +707,165 @@ body.theme-creme {
     font-weight: 900;             /* épaisseur maximale, dans le style du titre FESPACO */
     text-transform: uppercase;    /* affiche le titre en majuscules */
     letter-spacing: 0.04em;       /* espace entre les lettres, pour un effet plus aéré */
+}
+
+.fespaco-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 7;
+  min-height: 260px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-slide.active {
+  display: block;
+  animation: fadeZoom 0.8s ease;
+}
+
+@keyframes fadeZoom {
+  from { opacity: 0.4; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+  filter: brightness(0.65); /* Assombrit légèrement l'image pour faire ressortir le texte */
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  z-index: 2;
+  color: #ffffff;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.carousel-caption .badge {
+  background-color: var(--rouge); /* Rouge FESPACO */
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.carousel-caption .subtitle {
+  color: var(--jaune); /* Jaune FESPACO */
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 10px 0 5px;
+}
+
+.carousel-caption h2 {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+/* Boutons fléchés */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.carousel-btn:hover {
+  background-color: var(--rouge);
+}
+
+.carousel-btn.prev { left: 15px; }
+.carousel-btn.next { right: 15px; }
+
+/* Points indicateurs */
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dot.active {
+  background-color: var(--jaune);
+}
+
+
+@media (max-width: 768px) {
+    .barre-logos {
+        flex-direction: column;     /* logos et titre s'empilent verticalement sur téléphone */
+        gap: 10px;                  /* espace entre les éléments empilés */
+        padding: 14px 16px;         /* marges réduites sur les côtés */
+
+            .fespaco-carousel {
+        min-height: 220px;          /* hauteur minimale réduite sur petit écran */
+    }
+
+    .carousel-caption {
+        left: 16px;                 /* le texte se rapproche des bords */
+        right: 16px;
+        bottom: 36px;               /* laisse la place aux points indicateurs */
+    }
+
+    .carousel-caption h2 {
+        font-size: 1.3rem;          /* titre du carrousel réduit (2rem sur PC) */
+    }
+    
+    }
+
+    .logo-item {
+        height: 48px;               /* logos beaucoup plus petits que sur PC (140px) */
+    }
+
+    .titre-central-fespaco {
+        font-size: 1.75rem;         /* titre FESPACO réduit */
+    }
+
+    .nav-pleine-largeur .liens-menu {
+        justify-content: center;    /* liens centrés */
+        gap: 10px 14px;             /* écarts réduits : les liens tiennent sur moins de lignes */
+    }
+
+    .liens-menu a {
+        font-size: 1.1rem;          /* le texte de 1.5rem du menu est trop grand sur un petit écran */
+    }
+
+    .titre-section {
+        font-size: 1.6rem;          /* titre de la barre de section réduit (2.4rem sur PC) */
+    }
+
+    .hero-arriere-plan {
+        min-height: 320px;          /* hero moins haut sur téléphone */
+    }
 }

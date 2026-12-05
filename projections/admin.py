@@ -12,7 +12,7 @@ class SalleAdmin(admin.ModelAdmin):
 
 @admin.register(Projection)
 class ProjectionAdmin(admin.ModelAdmin):
-    list_display = ('film', 'salle', 'date_debut', 'date_fin', 'tarif', 'statut')
+    list_display = ('film', 'salle', 'date_debut', 'date_fin', 'spectateurs')
     list_filter = ('salle', 'date_debut')
     search_fields = ('film__titre', 'salle__nom', 'salle__lieu')
     date_hierarchy = 'date_debut'

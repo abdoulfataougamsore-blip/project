@@ -13,6 +13,7 @@ METRIQUE_CHOICES = [
 
 
 class Film(models.Model):
+    affiche = models.ImageField(upload_to='films/affiches', blank=True)
     titre = models.CharField(max_length=200)
     realisateur = models.ForeignKey(
         'artistes.Artiste',

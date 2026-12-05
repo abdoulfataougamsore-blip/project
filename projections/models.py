@@ -15,7 +15,7 @@ class Projection(models.Model):
     salle = models.ForeignKey('Salle', on_delete=models.PROTECT)
     date_debut = models.DateTimeField()
     date_fin = models.DateTimeField()
-    tarif = models.PositiveIntegerField()
+    spectateurs = models.PositiveIntegerField()
 
     def __str__(self):
         return f"{self.film} -{self.salle.nom} -{self.date_debut:%d/%m/%Y %H:%M}"

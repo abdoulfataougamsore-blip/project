@@ -1,66 +1,74 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Projections</title>
-</head>
-<body>
-<h1>Projections</h1>
+{% extends 'base.html' %}
 
-<form method="get">
-    <input type="text" name="q" value="{{ q }}" placeholder="Film, salle ou lieu">
-    <select name="salle">
-        <option value="">Toutes les salles</option>
-        {% for s in salles %}
-            <option value="{{ s.id }}" {% if salle_sel == s.id|stringformat:"s" %}selected{% endif %}>{{ s.nom }}</option>
-        {% endfor %}
-    </select>
-    <input type="date" name="date" value="{{ date_sel }}">
-    <button type="submit">Rechercher</button>
-</form>
+{% block title %}Projections — FESPACO{% endblock %}
+{% block section %}Projections{% endblock %}
 
-{% if user.is_staff %}
-    <p><a href="{% url 'projections:ajouter' %}">+ Ajouter une projection</a></p>
-{% endif %}
+{% block content %}
+<div class="contenu-page">
 
-{% for message in messages %}
-    <p>{{ message }}</p>
-{% endfor %}
+    <div class="barre-outils">
+        <form method="get" class="form-recherche">
+            <input type="text" name="q" value="{{ q }}" placeholder="Film, salle ou lieu">
+            <select name="salle">
+                <option value="">Toutes les salles</option>
+                {% for s in salles %}
+                    <option value="{{ s.id }}" {% if salle_sel == s.id|stringformat:"s" %}selected{% endif %}>{{ s.nom }}</option>
+                {% endfor %}
+            </select>
+            <input type="date" name="date" value="{{ date_sel }}">
+            <button type="submit" class="btn btn-sombre">Rechercher</button>
+        </form>
 
-<table border="1" cellpadding="6">
-    <tr>
-        <th>Film</th><th>Salle</th><th>Début</th><th>Fin</th><th>Tarif</th><th>Statut</th><th>Actions</th>
-    </tr>
-    {% for p in object_list %}
-    <tr>
-        <td><a href="{% url 'projections:detail' p.pk %}">{{ p.film }}</a></td>
-        <td>{{ p.salle.nom }}</td>
-        <td>{{ p.date_debut|date:"d/m/Y H:i" }}</td>
-        <td>{{ p.date_fin|date:"H:i" }}</td>
-        <td>{{ p.tarif }} FCFA</td>
-        <td>{{ p.statut }}</td>
-        <td>
-            {% if user.is_staff %}
-                <a href="{% url 'projections:modifier' p.pk %}">Modifier</a> |
-                <a href="{% url 'projections:supprimer' p.pk %}">Supprimer</a>
-            {% endif %}
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="7">Aucune projection trouvée.</td></tr>
+        {% if user.is_staff %}
+            <a href="{% url 'projections:ajouter' %}" class="btn btn-principal">+ Ajouter une projection</a>
+        {% endif %}
+    </div>
+
+    {% for message in messages %}
+        <p class="message-succes">{{ message }}</p>
     {% endfor %}
-</table>
 
-{% if is_paginated %}
-<p>
-    {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}">Précédent</a>
+    <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead>
+                <tr>
+                    <th>Film</th><th>Salle</th><th>Début</th><th>Fin</th><th>Spectateurs</th>
+                    {% if user.is_staff %}<th>Actions</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in object_list %}
+                <tr>
+                    <td><a href="{% url 'projections:detail' p.pk %}">{{ p.film }}</a></td>
+                    <td>{{ p.salle.nom }}</td>
+                    <td>{{ p.date_debut|date:"d/m/Y H:i" }}</td>
+                    <td>{{ p.date_fin|date:"H:i" }}</td>
+                    <td>{{ p.spectateurs }}</td>
+                    {% if user.is_staff %}
+                    <td>
+                        <a href="{% url 'projections:modifier' p.pk %}">Modifier</a> |
+                        <a href="{% url 'projections:supprimer' p.pk %}">Supprimer</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">Aucune projection trouvée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if is_paginated %}
+    <nav class="pagination" aria-label="Pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}" class="btn btn-sombre">Précédent</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} / {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}" class="btn btn-sombre">Suivant</a>
+        {% endif %}
+    </nav>
     {% endif %}
-    Page {{ page_obj.number }} / {{ paginator.num_pages }}
-    {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&salle={{ salle_sel }}&date={{ date_sel }}">Suivant</a>
-    {% endif %}
-</p>
-{% endif %}
-</body>
-</html>
+
+</div>
+{% endblock %}

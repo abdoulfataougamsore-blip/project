@@ -1,17 +1,19 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Supprimer une projection</title>
-</head>
-<body>
-    <h1>Supprimer cette projection ?</h1>
-    <p>{{ object }}</p>
+{% extends 'base.html' %}
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Oui, supprimer</button>
-        <a href="{% url 'projections:detail' object.pk %}">Annuler</a>
-    </form>
-</body>
-</html>
+{% block title %}Supprimer une projection — FESPACO{% endblock %}
+{% block section %}Projections{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
+        <h2>Supprimer cette projection ?</h2>
+        <p>{{ object }}</p>
+
+        <form method="post" class="actions-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-principal">Oui, supprimer</button>
+            <a href="{% url 'projections:detail' object.pk %}" class="btn btn-sombre">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

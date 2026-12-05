@@ -1,24 +1,30 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Detail de la projection</title>
-</head>
-<body>
-<h1>{{ object.film }}</h1>
+{% extends 'base.html' %}
 
-<ul>
-    <li>Salle : {{ object.salle.nom }} - {{ object.salle.lieu }} ({{ object.salle.capacite }} places)</li>
-    <li>Début : {{ object.date_debut|date:"d/m/Y H:i" }}</li>
-    <li>Fin : {{ object.date_fin|date:"d/m/Y H:i" }}</li>
-    <li>Tarif : {{ object.tarif }} FCFA</li>
-    <li>Statut : {{ object.statut }}</li>
-</ul>
+{% block title %}Détail de la projection — FESPACO{% endblock %}
+{% block section %}Projections{% endblock %}
 
-{% if user.is_staff %}
-    <a href="{% url 'projections:modifier' object.pk %}">Modifier</a> |
-    <a href="{% url 'projections:supprimer' object.pk %}">Supprimer</a> |
-{% endif %}
-<a href="{% url 'projections:liste' %}">Retour à la liste</a>
-</body>
-</html>
+{% block content %}
+<div class="contenu-page">
+
+    <a href="{% url 'projections:liste' %}" class="lien-retour">← Retour à la liste</a>
+
+    <div class="carte-formulaire">
+        <h2>{{ object.film }}</h2>
+
+        <ul>
+            <li>Salle : {{ object.salle.nom }} - {{ object.salle.lieu }} ({{ object.salle.capacite }} places)</li>
+            <li>Début : {{ object.date_debut|date:"d/m/Y H:i" }}</li>
+            <li>Fin : {{ object.date_fin|date:"d/m/Y H:i" }}</li>
+            <li>Spectateurs : {{ object.spectateurs }}</li>
+        </ul>
+
+        {% if user.is_staff %}
+            <div class="actions-form">
+                <a href="{% url 'projections:modifier' object.pk %}" class="btn btn-modifier">Modifier</a>
+                <a href="{% url 'projections:supprimer' object.pk %}" class="btn btn-supprimer">Supprimer</a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
