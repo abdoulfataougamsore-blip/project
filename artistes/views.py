@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.contrib.admin.views.decorators import staff_member_required
+from django.utils.decorators import method_decorator
 
 # Create your views here.
 from django.db.models import Q
@@ -45,34 +47,34 @@ class ArtisteDetailView(DetailView):
         context['palmares'] = self.object.palmares_artistes.select_related('film')
         return context
 
-
+@method_decorator(staff_member_required, name='dispatch')
 class ArtisteCreateView(CreateView):
     model = Artiste
     form_class = ArtisteForm
     template_name = 'artistes/artiste_form.html'
     success_url = reverse_lazy('artistes:liste')
 
-
+@method_decorator(staff_member_required, name='dispatch')
 class ArtisteUpdateView(UpdateView):
     model = Artiste
     form_class = ArtisteForm
     template_name = 'artistes/artiste_form.html'
     success_url = reverse_lazy('artistes:liste')
 
-
+@method_decorator(staff_member_required, name='dispatch')
 class ArtisteDeleteView(DeleteView):
     model = Artiste
     template_name = 'artistes/artiste_confirm_delete.html'
     success_url = reverse_lazy('artistes:liste')
 
-
+@method_decorator(staff_member_required, name='dispatch')
 class PrixArtisteCreateView(CreateView):
     model = PrixArtiste
     form_class = PrixArtisteForm
     template_name = 'artistes/prix_form.html'
     success_url = reverse_lazy('artistes:liste')
 
-
+@method_decorator(staff_member_required, name='dispatch')
 class PalmaresArtisteCreateView(CreateView):
     model = PalmaresArtiste
     form_class = PalmaresArtisteForm

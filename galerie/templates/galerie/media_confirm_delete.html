@@ -1,25 +1,25 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Supprimer un média - FESPACO</title>
-</head>
-<body>
+{% block title %}Supprimer un média — FESPACO{% endblock %}
+{% block section %}Galerie{% endblock %}
 
-    <h1>Confirmer la suppression</h1>
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
 
-    <p>
-        Voulez-vous vraiment supprimer le média
-        <strong>{{ media.titre }}</strong> ?
-    </p>
+        <h2>Confirmer la suppression</h2>
 
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Oui, supprimer</button>
-    </form>
+        <p>
+            Voulez-vous vraiment supprimer le média
+            <strong>{{ media.titre }}</strong> ?
+        </p>
 
-    <a href="{% url 'galerie' %}">Annuler</a>
+        <form method="POST" class="actions-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-principal">Oui, supprimer</button>
+            <a href="{% url 'galerie' %}" class="btn btn-sombre">Annuler</a>
+        </form>
 
-</body>
-</html>
+    </div>
+</div>
+{% endblock %}

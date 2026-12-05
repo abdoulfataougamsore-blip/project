@@ -1,17 +1,19 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Supprimer {{ object }}</title>
-</head>
-<body>
-    <h1>Supprimer {{ object }} ?</h1>
-    <p>Êtes-vous sûr de vouloir supprimer cet artiste ?</p>
+{% extends 'base.html' %}
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Oui, supprimer</button>
-        <a href="{% url 'artistes:detail' object.pk %}">Annuler</a>
-    </form>
-</body>
-</html>
+{% block title %}Supprimer {{ object }} — FESPACO{% endblock %}
+{% block section %}Artistes{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
+        <h2>Supprimer {{ object }} ?</h2>
+        <p>Êtes-vous sûr de vouloir supprimer cet artiste ?</p>
+
+        <form method="post" class="actions-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-principal">Oui, supprimer</button>
+            <a href="{% url 'artistes:detail' object.pk %}" class="btn btn-sombre">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

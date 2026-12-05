@@ -1,40 +1,62 @@
-<h1>{{ film.titre }} </h1>
-<p>{{ film.annee_production }} </p>
-<p>{{ film.duree }} </p>
-<p>{{ film.synopsis }} </p>
-<p>{{ film.langue }} </p>
-<p>{{ film.pays }} </p>
-{% if film.categorie %}
-<p>Catégorie : {{ film.categorie }}</p>
-{% endif %}
-<a href="{% url 'liste_films' %}">Retour a la liste</a>
-{% if user.is_authenticated %}
-<a href="{% url 'supprimer_film' film.id %}">Supprimer</a>
-{% endif %}
-<h2 class="mt-4">Prix  recus</h2>
-<table>
-<thead>
-    <tr>
-        <th>Prix</th>
-        <th>Catégorie</th>
-        <th>Rang</th>
-        <th>Édition</th>
-        <th>Date d'attribution</th>
-    </tr>
-</thead>
-<tbody>
-    {% for pa in film.palmaresfilm_set.all %}
-    <tr>
-        <td>{{ pa.prix.nom_prix }} </td>
-        <td>{{ pa.prix.categorie }}</td>
-        <td>{{ pa.prix.get_rang_display }}</td>
-        <td>{{ pa.edition }} </td>
-        <td>{{ pa.date_attribution }}</td>
-    </tr>
+{% extends 'base.html' %}
 
-    {% empty %}
-    <tr><td colspan="5">Aucun prix pour ce film.</td></tr>
-    {% endfor %}
+{% block title %}{{ film.titre }} — FESPACO{% endblock %}
+{% block section %}Films{% endblock %}
 
-</tbody>
-</table>
+{% block content %}
+<div class="contenu-page">
+
+    <a href="{% url 'liste_films' %}" class="lien-retour">← Retour à la liste</a>
+
+    <div class="carte-formulaire">
+        <h2>{{ film.titre }}</h2>
+        {% if film.affiche %}
+            <img src="{{ film.affiche.url }}" alt="Affiche de {{ film.titre }}" class="affiche-detail">
+        {% endif %}
+        <p>Année de production : {{ film.annee_production }}</p>
+        <p>Durée : {{ film.duree }} minutes</p>
+        <p>Langue : {{ film.langue }}</p>
+        <p>Pays : {{ film.pays }}</p>
+        {% if film.categorie %}
+            <p>Catégorie : {{ film.categorie }}</p>
+        {% endif %}
+        <p>{{ film.synopsis }}</p>
+
+        {% if user.is_staff %}
+            <div class="actions-form">
+                <a href="{% url 'modifier_film' film.id %}" class="btn btn-modifier">Modifier</a>
+                <a href="{% url 'supprimer_film' film.id %}" class="btn btn-supprimer">Supprimer</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <h2>Prix reçus</h2>
+    <div class="tableau-conteneur">
+        <table class="tableau">
+            <thead>
+                <tr>
+                    <th>Prix</th>
+                    <th>Catégorie</th>
+                    <th>Rang</th>
+                    <th>Édition</th>
+                    <th>Date d'attribution</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pa in film.palmaresfilm_set.all %}
+                <tr>
+                    <td>{{ pa.prix.nom_prix }}</td>
+                    <td>{{ pa.prix.categorie }}</td>
+                    <td>{{ pa.prix.get_rang_display }}</td>
+                    <td>{{ pa.edition }}</td>
+                    <td>{{ pa.date_attribution }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">Aucun prix pour ce film.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

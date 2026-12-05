@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ actualite.titre }} — FESPACO{% endblock %}
+{% block section %}Actualités{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
+
+    <a href="{% url 'liste_actualites' %}" class="lien-retour">← Retour aux actualités</a>
+
+    <article class="carte-formulaire carte-article">
+        {% if actualite.image %}
+            <img src="{{ actualite.image.url }}" alt="{{ actualite.titre }}" class="image-actualite">
+        {% endif %}
+        <h2>{{ actualite.titre }}</h2>
+        <small>Publié le {{ actualite.date_publication|date:"d/m/Y à H:i" }}</small>
+        <div class="texte-article">{{ actualite.contenu|linebreaks }}</div>
+    </article>
+
+</div>
+{% endblock %}

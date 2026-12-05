@@ -1,35 +1,45 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des films</title>
-</head>
-<body>
-    <nav>
-        <a href="{% url 'liste_actualites' %}">Actualités</a>
-    </nav>
+{% extends 'base.html' %}
 
-    <h1>Liste des films</h1>
-    <form method="get">
-        <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Rechercher un film">
-        <button type="submit">Rechercher</button>
-    </form>
+{% block title %}Liste des films — FESPACO{% endblock %}
+{% block section %}Films{% endblock %}
 
-    {% for film in films %}
-        <p>
-            <a href="{% url 'detail_film' film.id %}">{{ film.titre }}</a>
-            {{ film.annee_production }} — {{ film.duree }} min
-            {% if user.is_authenticated %}
-                <a href="{% url 'modifier_film' film.id %}">Modifier</a>
-                <a href="{% url 'supprimer_film' film.id %}">Supprimer</a>
-            {% endif %}
-        </p>
-    {% empty %}
-        <p>Aucun film trouvé.</p>
-    {% endfor %}
+{% block content %}
+<div class="contenu-page">
 
-    {% if user.is_staff %}
-        <a href="{% url 'ajouter_film' %}">Ajouter un film</a>
-    {% endif %}
-</body>
-</html>
+    <div class="barre-outils">
+        <form method="get" class="form-recherche">
+            <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Rechercher un film">
+            <button type="submit" class="btn btn-sombre">Rechercher</button>
+        </form>
+
+        {% if user.is_staff %}
+            <a href="{% url 'ajouter_film' %}" class="btn btn-principal">+ Ajouter un film</a>
+        {% endif %}
+    </div>
+
+    <div class="grille-medias">
+        {% for film in films %}
+            <article class="carte-media">
+                {% if film.affiche %}
+                    <img src="{{ film.affiche.url }}" alt="Affiche de {{ film.titre }}" class="media-visuel affiche-film">
+                {% endif %}
+                <div class="carte-corps">
+                    <h2><a href="{% url 'detail_film' film.id %}">{{ film.titre }}</a></h2>
+                    <p>{{ film.annee_production }} — {{ film.duree }} minutes</p>
+
+                    <div class="actions-media">
+                        <a href="{% url 'detail_film' film.id %}" class="btn btn-principal">Voir</a>
+                        {% if user.is_staff %}
+                            <a href="{% url 'modifier_film' film.id %}" class="btn btn-modifier">Modifier</a>
+                            <a href="{% url 'supprimer_film' film.id %}" class="btn btn-supprimer">Supprimer</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <p>Aucun film trouvé.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

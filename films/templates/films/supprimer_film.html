@@ -1,8 +1,19 @@
-<h1> Supprimer un film </h1>
-<p>VOULEZ VOUS VRAIMENT SUPPRIMER {{ film.titre }} ?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button
-        type="submit">Oui,supprimer</button>
-        <a href="{% url 'liste_films' %}">Annuler</a>
-    </form>
+{% extends 'base.html' %}
+
+{% block title %}Supprimer un film — FESPACO{% endblock %}
+{% block section %}Films{% endblock %}
+
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
+        <h2>Supprimer un film</h2>
+        <p>Voulez-vous vraiment supprimer <strong>{{ film.titre }}</strong> ?</p>
+
+        <form method="post" class="actions-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-principal">Oui, supprimer</button>
+            <a href="{% url 'liste_films' %}" class="btn btn-sombre">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

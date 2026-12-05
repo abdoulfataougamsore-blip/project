@@ -1,25 +1,27 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ titre_page|default:"Ajouter un média" }} - FESPACO</title>
-</head>
+{% block title %}{{ titre_page|default:"Ajouter un média" }} — FESPACO{% endblock %}
+{% block section %}Galerie{% endblock %}
 
-<body>
+{% block content %}
+<div class="contenu-page">
+    <div class="carte-formulaire">
 
-    <h1>{{ titre_page|default:"Ajouter un média à la galerie FESPACO" }}</h1>
+        <h2>{{ titre_page|default:"Ajouter un média à la galerie FESPACO" }}</h2>
 
-    <form method="POST" enctype="multipart/form-data">
+        <form method="POST" enctype="multipart/form-data" class="form-media">
 
-        {% csrf_token %}
+            {% csrf_token %}
 
-        {{ formulaire.as_p }}
+            {{ formulaire.as_p }}
 
-        <button type="submit">Enregistrer le média</button>
+            <div class="actions-form">
+                <button type="submit" class="btn btn-principal">Enregistrer le média</button>
+                <a href="{% url 'galerie' %}" class="btn btn-sombre">Annuler</a>
+            </div>
 
-    </form>
+        </form>
 
-</body>
-</html>
+    </div>
+</div>
+{% endblock %}

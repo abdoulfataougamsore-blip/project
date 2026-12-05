@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil — FESPACO{% endblock %}
+
+{% block section %}Accueil{% endblock %}
+
+{% block content %}
+
+{% load static %}
+
+<div class="fespaco-carousel">
+  <div class="carousel-slides">
+    <!-- Slide 1 -->
+    <div class="carousel-slide active">
+      <img src="{% static 'images/rondpoint.jpeg' %}" alt="Rond-point des cinéastes">
+      <div class="carousel-caption">
+        <span class="badge">Rond-point des cinéastes</span>
+        <p class="subtitle">— ÉDITION SPÉCIALE A VENIR· OUAGADOUGOU, BURKINA FASO</p>
+        <h2>Bienvenue au FESPACO</h2>
+        <p>Festival Panafricain du Cinéma et de la Télévision de Ouagadougou</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-slide">
+      <img src="{% static 'images/projecteur.jpeg' %}" alt="Projections en plein air">
+      <div class="carousel-caption">
+        <span class="badge">Sélection Officielle</span>
+        <p class="subtitle">— CINÉMA AFRICAIN</p>
+        <h2>Découvrez les films en compétition</h2>
+        <p>L'Étalon d'or de Yennenga à l'honneur</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-slide">
+      <img src="{% static 'images/editionduFESPACO.jpg' %}" alt="Cérémonie d'ouverture">
+      <div class="carousel-caption">
+        <span class="badge">Événements & Galas</span>
+        <p class="subtitle">— OUAGADOUGOU</p>
+        <h2>Rencontrez les cinéastes</h2>
+        <p>Tables rondes, expositions et soirées de gala</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons Précédent / Suivant -->
+  <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+  <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+  <!-- Indicateurs (points en bas) -->
+  <div class="carousel-dots">
+    <span class="dot active" onclick="currentSlide(0)"></span>
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+  </div>
+</div>
+
+<script>
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function showSlide(n) {
+    if (n >= slides.length) slideIndex = 0;
+    if (n < 0) slideIndex = slides.length - 1;
+
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    slides[slideIndex].classList.add('active');
+    dots[slideIndex].classList.add('active');
+  }
+
+  function moveSlide(n) {
+    slideIndex += n;
+    showSlide(slideIndex);
+  }
+
+  function currentSlide(n) {
+    slideIndex = n;
+    showSlide(slideIndex);
+  }
+
+  // Défilement automatique toutes les 5 secondes
+  setInterval(() => {
+    moveSlide(1);
+  }, 5000);
+</script>
+
+{% endblock %}

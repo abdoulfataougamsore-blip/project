@@ -1,16 +1,33 @@
-from django.contrib.admin.views.decorators import staff_member_required
-from django.db.models import Count
+from django.db.models import Count, Sum
 from django.shortcuts import render
 
 from artistes.models import Artiste, PalmaresArtiste, PrixArtiste
-# Décommente et adapte selon les noms exacts dans l'app films :
-# from django.db.models import Sum
-# from films.models import Edition, Film, Projection
+from films.models import Edition, Film
+from projections.models import Projection
 
 
-@staff_member_required
 def dashboard(request):
-    # --- Statistiques globales Artistes ---
+    # --- Choix de l'édition (facultatif) ---
+    editions = Edition.objects.order_by('-annee_edition')
+    edition_active = None
+    edition_id = request.GET.get('edition', '')
+    if edition_id.isdigit():
+        edition_active = editions.filter(pk=int(edition_id)).first()
+
+    # --- Projections, filtrées par la période de l'édition si on en a choisi une ---
+    projections = Projection.objects.all()
+    if edition_active:
+        projections = projections.filter(
+            date_debut__date__range=(edition_active.date_debut, edition_active.date_fin)
+        )
+
+    # --- Statistiques Films et Projections ---
+    total_films = Film.objects.count()
+    films_projetes = projections.values('film').distinct().count()
+    total_projections = projections.count()
+    frequentation_totale = projections.aggregate(total=Sum('spectateurs'))['total'] or 0
+
+    # --- Statistiques globales Artistes (inchangées) ---
     total_artistes = Artiste.objects.count()
     total_realisateurs = Artiste.objects.filter(est_realisateur=True).count()
     total_acteurs = Artiste.objects.filter(est_acteur=True).count()
@@ -26,20 +43,6 @@ def dashboard(request):
         .order_by('-total')[:5]
     )
 
-    # --- Édition active / sélectionnée (à activer avec films.Edition) ---
-    # editions = Edition.objects.order_by('-annee_edition')
-    # edition_id = request.GET.get('edition')
-    # if edition_id:
-    #     edition_active = editions.filter(pk=edition_id).first() or editions.first()
-    # else:
-    #     edition_active = editions.first()
-
-    # --- Statistiques Films & Projections (à activer selon les modèles) ---
-    # total_films = Film.objects.count()
-    # films_projetes = Projection.objects.values('film').distinct().count()
-    # total_projections = Projection.objects.count()
-    # frequentation_totale = Projection.objects.aggregate(total=Sum('nombre_spectateurs'))['total'] or 0
-
     context = {
         'total_artistes': total_artistes,
         'total_realisateurs': total_realisateurs,
@@ -49,11 +52,11 @@ def dashboard(request):
         'total_prix_acteurs': total_prix_acteurs,
         'total_palmares': total_palmares,
         'top_nationalites': top_nationalites,
-        'editions': [],
-        'edition_active': None,
-        'total_films': 0,
-        'films_projetes': 0,
-        'total_projections': 0,
-        'frequentation_totale': 0,
+        'editions': editions,
+        'edition_active': edition_active,
+        'total_films': total_films,
+        'films_projetes': films_projetes,
+        'total_projections': total_projections,
+        'frequentation_totale': frequentation_totale,
     }
     return render(request, 'tab_bord/dashboard.html', context)
